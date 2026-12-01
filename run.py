@@ -8,8 +8,8 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 from dataloader.dataset import IOSDataset, collate_fn_dict
-from models.hae import Hierarchical_IOSAE
-from models.classifier import IOSClassifier, OptimizedResidualGatedHead
+from models.erion import ERION
+from models.classifier import ERIONClassifier, OptimizedResidualGatedHead
 
 
 if __name__ == '__main__':
@@ -33,11 +33,11 @@ if __name__ == '__main__':
         collate_fn=lambda batch: collate_fn_dict(batch, is_train=False)
     )
 
-    model_ae = Hierarchical_IOSAE(
+    model_ae = ERION(
         in_channels=2, input_length=4096, patch_len=16, d_model=256,
         mask_mode='none', mask_ratio=0.75, embed_mode='bioembed', mask_span=8
     )
-    model = IOSClassifier(
+    model = ERIONClassifier(
         model_ae.encoder,
         OptimizedResidualGatedHead(d_model=512, d_demo=5, d_imped=8,
                                    d_plus=0, num_classes=2, dropout=0.2),

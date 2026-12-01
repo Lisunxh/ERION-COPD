@@ -11,7 +11,7 @@ from sklearn.metrics import *
 from tqdm import tqdm
 
 
-class IOSClassifier(nn.Module):
+class ERIONClassifier(nn.Module):
     def __init__(self, encoder, head, freeze_encoder=False):
         super().__init__()
         self.encoder = encoder

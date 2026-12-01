@@ -1,10 +1,6 @@
-# HAE
+# ERION
 
-HAE model demo, pretraining, fine-tuning and evaluation.
-
-The proposed framework and model architecture are illustrated below.
-
-![Proposed framework and model architecture](assets/model_architecture.png)
+ERION (Excitation–Response-Informed Oscillometry Network): model demo, pretraining, fine-tuning and evaluation.
 
 Tested with Python 3.10.20 and PyTorch 2.8.0 (CUDA 12.8), on CPU and GPU.
 
@@ -18,9 +14,9 @@ Tested with Python 3.10.20 and PyTorch 2.8.0 (CUDA 12.8), on CPU and GPU.
 
 `dataloader/augmentation.py`  Signal augmentation. 
 
-`models/hae.py`  HAE encoder, decoder and masking modules. 
+`models/erion.py`  ERION encoder, decoder and masking modules. 
 
-`models/classifier.py`  Classification model and prediction head. 
+`models/classifier.py`  ERIONClassifier and prediction head. 
 
 `models/embeddings.py`  Positional and physiological phase embeddings. 
 
@@ -42,9 +38,21 @@ python -B run.py
 
 `.runtime/` is a disposable cache folder recreated when running the demo. The demo checks model execution.
 
-Training requires preprocessed NPY dictionaries, not raw waveform exports. Required fields: `data_array` (N,2,4096), `phase_array` (N,4096), `demographic_normalized_array` (N,5), `impedance_array` (N,8), `label_array` (N,K; binary label in column 0), `result_array` (N,R), `idx_array` (N), and `stratify` (one value per recording). Record indices must be consecutive from zero.
+Training requires trusted, already-preprocessed NPY dictionaries, not raw waveform exports. Required fields: `data_array` (N,2,4096), `phase_array` (N,4096), `demographic_normalized_array` (N,5), `impedance_array` (N,8), `label_array` (N,K; binary label in column 0), `result_array` (N,R), `idx_array` (N), and `stratify` (one value per recording). Record indices must be consecutive from zero.
 
 ```bash
 python -B train.py --internal /path/to/internal.npy --output outputs/train
 python -B test.py --checkpoints outputs/train --internal /path/to/internal.npy --external /path/to/external.npy --output outputs/test
 ```
+
+### Pretrained checkpoints
+
+Download the source code, then download `pretrain_f1.pt` and
+`classifier_f1.pt` from the repository's Releases page.
+
+Place both checkpoint files in `demo_external20/`, alongside
+`example.ipynb` and `external20.npz`, keeping the filenames unchanged.
+Then open and run `example.ipynb`.
+
+The checkpoint files are distributed separately and are not included
+in the source-code ZIP.
